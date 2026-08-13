@@ -1,0 +1,119 @@
+{% extends "_base_dashboard.html" %}
+{% block title %}Admin Dashboard | Internship Management System{% endblock %}
+{% block content %}
+
+<!-- Stat Cards -->
+<div class="row g-4 mb-4">
+  <div class="col-md-6 col-xl-3">
+    <div class="ims-stat-card bg-ims-1 p-4">
+      <i class="bi bi-people stat-icon"></i>
+      <div class="stat-value">1,248</div>
+      <div>Total Students</div>
+    </div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="ims-stat-card bg-ims-2 p-4">
+      <i class="bi bi-building stat-icon"></i>
+      <div class="stat-value">342</div>
+      <div>Registered Companies</div>
+    </div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="ims-stat-card bg-ims-3 p-4">
+      <i class="bi bi-briefcase stat-icon"></i>
+      <div class="stat-value">567</div>
+      <div>Active Internships</div>
+    </div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="ims-stat-card bg-ims-4 p-4">
+      <i class="bi bi-file-earmark-text stat-icon"></i>
+      <div class="stat-value">3,910</div>
+      <div>Total Applications</div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-8">
+    <div class="ims-card p-4 h-100">
+      <h6 class="fw-bold mb-3">Applications Over Time</h6>
+      <canvas id="applicationsChart" height="110"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="ims-card p-4 h-100">
+      <h6 class="fw-bold mb-3">Application Status</h6>
+      <canvas id="statusChart" height="150"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Applications Table -->
+<div class="ims-card p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h6 class="fw-bold mb-0">Recent Applications</h6>
+    <span class="small text-muted fst-italic">Full applications module coming next phase</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table ims-table align-middle mb-0">
+      <thead>
+        <tr><th>Student</th><th>Internship</th><th>Company</th><th>Date</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Arjun Kumar</td><td>Full Stack Developer Intern</td><td>TechNova Solutions</td>
+          <td>02 Aug 2026</td><td><span class="badge badge-pending">Pending</span></td>
+        </tr>
+        <tr>
+          <td>Sneha Reddy</td><td>Data Analyst Intern</td><td>DataWorks Inc.</td>
+          <td>30 Jul 2026</td><td><span class="badge badge-approved">Approved</span></td>
+        </tr>
+        <tr>
+          <td>Rahul Mehta</td><td>UI/UX Design Intern</td><td>PixelCraft Studio</td>
+          <td>28 Jul 2026</td><td><span class="badge badge-review">Under Review</span></td>
+        </tr>
+        <tr>
+          <td>Divya Nair</td><td>Cloud Engineering Intern</td><td>NimbusCloud</td>
+          <td>25 Jul 2026</td><td><span class="badge badge-rejected">Rejected</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('applicationsChart'), {
+  type: 'line',
+  data: {
+    labels: ['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+    datasets: [{
+      label: 'Applications',
+      data: [180, 240, 300, 260, 410, 390],
+      borderColor: '#0d47a1',
+      backgroundColor: 'rgba(13,71,161,0.1)',
+      fill: true,
+      tension: 0.35
+    }]
+  },
+  options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+
+new Chart(document.getElementById('statusChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Approved', 'Pending', 'Rejected'],
+    datasets: [{
+      data: [58, 30, 12],
+      backgroundColor: ['#2e7d32', '#ffb300', '#c62828']
+    }]
+  },
+  options: { plugins: { legend: { position: 'bottom' } } }
+});
+</script>
+{% endblock %}

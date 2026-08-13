@@ -1,0 +1,250 @@
+/* =====================================================
+   Internship Management System - Global Styles
+   Theme: Blue & White, professional / modern
+   ===================================================== */
+
+:root {
+    --ims-primary: #0d47a1;
+    --ims-primary-light: #1565c0;
+    --ims-primary-dark: #08306b;
+    --ims-accent: #2196f3;
+    --ims-bg: #f4f7fb;
+    --ims-white: #ffffff;
+    --ims-text-muted: #6b7a90;
+    --ims-radius: 14px;
+    --ims-shadow: 0 6px 20px rgba(13, 71, 161, 0.08);
+    --ims-transition: all 0.25s ease;
+}
+
+body {
+    background-color: var(--ims-bg);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1c2733;
+}
+
+a { text-decoration: none; }
+
+/* ---------- Public Navbar ---------- */
+.ims-navbar {
+    background: linear-gradient(90deg, var(--ims-primary-dark), var(--ims-primary));
+    box-shadow: var(--ims-shadow);
+}
+.ims-navbar .navbar-brand {
+    font-weight: 700;
+    color: #fff !important;
+    letter-spacing: 0.3px;
+}
+.ims-navbar .nav-link {
+    color: rgba(255,255,255,0.85) !important;
+    font-weight: 500;
+    transition: var(--ims-transition);
+}
+.ims-navbar .nav-link:hover,
+.ims-navbar .nav-link.active {
+    color: #ffffff !important;
+}
+.ims-navbar .btn-outline-light:hover {
+    background: #fff;
+    color: var(--ims-primary);
+}
+
+/* ---------- Hero / Landing ---------- */
+.ims-hero {
+    background: linear-gradient(135deg, var(--ims-primary-dark) 0%, var(--ims-primary) 55%, var(--ims-accent) 100%);
+    color: #fff;
+    padding: 110px 0 90px;
+    position: relative;
+    overflow: hidden;
+}
+.ims-hero h1 { font-weight: 800; }
+.ims-hero p.lead { color: rgba(255,255,255,0.9); }
+.ims-hero .btn-light {
+    font-weight: 600;
+    color: var(--ims-primary);
+}
+
+/* ---------- Sections ---------- */
+.ims-section { padding: 80px 0; }
+.ims-section-title {
+    font-weight: 700;
+    color: var(--ims-primary-dark);
+}
+.ims-section-subtitle { color: var(--ims-text-muted); }
+
+/* ---------- Cards ---------- */
+.ims-card {
+    background: var(--ims-white);
+    border: none;
+    border-radius: var(--ims-radius);
+    box-shadow: var(--ims-shadow);
+    transition: var(--ims-transition);
+}
+.ims-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(13, 71, 161, 0.16);
+}
+.ims-feature-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: rgba(13, 71, 161, 0.1);
+    color: var(--ims-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* ---------- Stat Cards (dashboards) ---------- */
+.ims-stat-card {
+    border-radius: var(--ims-radius);
+    border: none;
+    box-shadow: var(--ims-shadow);
+    color: #fff;
+    overflow: hidden;
+    position: relative;
+}
+.ims-stat-card .stat-value { font-size: 2rem; font-weight: 800; }
+.ims-stat-card .stat-icon {
+    position: absolute;
+    right: 16px; top: 16px;
+    font-size: 2.4rem;
+    opacity: 0.35;
+}
+.bg-ims-1 { background: linear-gradient(135deg, #0d47a1, #1565c0); }
+.bg-ims-2 { background: linear-gradient(135deg, #1565c0, #2196f3); }
+.bg-ims-3 { background: linear-gradient(135deg, #0b3d91, #0d47a1); }
+.bg-ims-4 { background: linear-gradient(135deg, #2196f3, #64b5f6); }
+
+/* ---------- Sidebar / Layout ---------- */
+.ims-wrapper { display: flex; min-height: 100vh; }
+
+.ims-sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, var(--ims-primary-dark), var(--ims-primary));
+    color: #fff;
+    border: none;
+}
+/* At the lg breakpoint, Bootstrap's offcanvas-lg makes this a normal
+   static sidebar (no overlay, no backdrop) -- exactly the desktop
+   layout we want, with zero custom JavaScript. */
+.ims-sidebar .brand {
+    padding: 22px 20px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+.ims-sidebar .nav-link {
+    color: rgba(255,255,255,0.85);
+    padding: 12px 22px;
+    border-left: 3px solid transparent;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: var(--ims-transition);
+}
+.ims-sidebar .nav-link:hover {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+}
+.ims-sidebar .nav-link.active {
+    background: rgba(255,255,255,0.12);
+    border-left-color: #fff;
+    color: #fff;
+}
+
+.ims-main { flex-grow: 1; min-width: 0; }
+
+.ims-topbar {
+    background: var(--ims-white);
+    box-shadow: 0 2px 10px rgba(13,71,161,0.06);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.ims-content { padding: 26px; }
+
+.ims-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--ims-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+/* ---------- Tables ---------- */
+.ims-table thead {
+    background: var(--ims-primary);
+    color: #fff;
+}
+.ims-table tbody tr:hover { background: rgba(33,150,243,0.06); }
+
+/* ---------- Badges ---------- */
+.badge-pending { background: #ffb300; }
+.badge-approved,
+.badge-selected { background: #2e7d32; }
+.badge-rejected { background: #c62828; }
+.badge-review { background: #1565c0; }
+
+/* ---------- Forms / Auth pages ---------- */
+.ims-auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--ims-primary-dark), var(--ims-accent));
+    padding: 40px 16px;
+}
+.ims-auth-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    overflow: hidden;
+    max-width: 960px;
+    width: 100%;
+}
+.ims-auth-side {
+    background: linear-gradient(160deg, var(--ims-primary-dark), var(--ims-primary));
+    color: #fff;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--ims-accent);
+    box-shadow: 0 0 0 0.2rem rgba(33,150,243,0.2);
+}
+.btn-ims-primary {
+    background: var(--ims-primary);
+    border-color: var(--ims-primary);
+    color: #fff;
+    font-weight: 600;
+}
+.btn-ims-primary:hover {
+    background: var(--ims-primary-dark);
+    border-color: var(--ims-primary-dark);
+    color: #fff;
+}
+
+/* ---------- Footer ---------- */
+.ims-footer {
+    background: var(--ims-primary-dark);
+    color: rgba(255,255,255,0.8);
+    padding: 40px 0 20px;
+}
+.ims-footer a { color: rgba(255,255,255,0.75); }
+.ims-footer a:hover { color: #fff; }
+
+/* ---------- Misc ---------- */
+.ims-rounded { border-radius: var(--ims-radius) !important; }
+.text-ims-primary { color: var(--ims-primary) !important; }

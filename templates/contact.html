@@ -1,0 +1,72 @@
+{% extends "_base_public.html" %}
+{% block title %}Contact | Internship Management System{% endblock %}
+{% block content %}
+
+<section class="ims-hero py-5">
+  <div class="container text-center">
+    <h1 class="fw-bold">Get in Touch</h1>
+    <p class="lead">We'd love to hear from you. Reach out with any questions.</p>
+  </div>
+</section>
+
+<section class="ims-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="ims-card p-4 text-center h-100">
+          <i class="bi bi-geo-alt fs-1 text-ims-primary mb-2"></i>
+          <h6 class="fw-bold">Address</h6>
+          <p class="text-muted small mb-0">Chennai, Tamil Nadu, India</p>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="ims-card p-4 text-center h-100">
+          <i class="bi bi-envelope fs-1 text-ims-primary mb-2"></i>
+          <h6 class="fw-bold">Email</h6>
+          <p class="text-muted small mb-0">support@internshipms.com</p>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="ims-card p-4 text-center h-100">
+          <i class="bi bi-telephone fs-1 text-ims-primary mb-2"></i>
+          <h6 class="fw-bold">Phone</h6>
+          <p class="text-muted small mb-0">+91 98765 43210</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row justify-content-center mt-5">
+      <div class="col-lg-8">
+        <div class="ims-card p-4 p-md-5">
+          <h4 class="fw-bold mb-4 text-ims-primary">Send us a message</h4>
+          <!-- Frontend only, per project scope: no backend processing yet -->
+          <form class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Subject</label>
+              <input type="text" class="form-control" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Message</label>
+              <textarea class="form-control" rows="4" required></textarea>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-ims-primary px-4 rounded-pill">
+                <i class="bi bi-send me-1"></i> Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

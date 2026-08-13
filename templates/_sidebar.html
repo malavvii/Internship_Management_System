@@ -1,0 +1,40 @@
+{#-
+  Sidebar for the roles built so far (Admin, Student, Company).
+  Uses Bootstrap's offcanvas-lg component: always visible at the lg
+  breakpoint and above, and a slide-in drawer below it -- driven
+  entirely by Bootstrap's own bundled JS via data-bs-* attributes,
+  no custom JavaScript required.
+
+  Expects `active` (current menu key) to be passed in from the route.
+-#}
+<div class="offcanvas offcanvas-start offcanvas-lg ims-sidebar" tabindex="-1" id="sidebarOffcanvas">
+    <div class="brand d-flex justify-content-between align-items-center">
+        <span class="d-flex align-items-center gap-2">
+            <i class="bi bi-mortarboard-fill fs-4"></i>
+            <span>InternshipMS</span>
+        </span>
+        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarOffcanvas"></button>
+    </div>
+    <ul class="nav flex-column py-2">
+        {% if session.role == "Admin" %}
+            <li class="nav-item"><a class="nav-link {{ 'active' if active == 'dashboard' }}" href="{{ url_for('admin_dashboard') }}"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link {{ 'active' if active == 'profile' }}" href="{{ url_for('profile') }}"><i class="bi bi-person-circle"></i> Profile</a></li>
+        {% elif session.role == "Student" %}
+            <li class="nav-item"><a class="nav-link {{ 'active' if active == 'dashboard' }}" href="{{ url_for('student_dashboard') }}"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link {{ 'active' if active == 'profile' }}" href="{{ url_for('profile') }}"><i class="bi bi-person-circle"></i> Profile</a></li>
+        {% elif session.role == "Company" %}
+            <li class="nav-item"><a class="nav-link {{ 'active' if active == 'dashboard' }}" href="{{ url_for('company_dashboard') }}"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link {{ 'active' if active == 'profile' }}" href="{{ url_for('profile') }}"><i class="bi bi-person-circle"></i> Profile</a></li>
+        {% endif %}
+        <li class="nav-item mt-2 pt-2" style="border-top:1px solid rgba(255,255,255,0.15);">
+            <a class="nav-link" href="{{ url_for('logout_confirm') }}"><i class="bi bi-box-arrow-right"></i> Logout</a>
+        </li>
+    </ul>
+    <div class="px-3 pt-3 pb-2">
+        <div class="small text-white-50" style="line-height:1.4;">
+            <i class="bi bi-info-circle me-1"></i>
+            More modules (Internships, Applications, Mentors, Reports) are
+            coming in the next phase.
+        </div>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+{#- Public navbar used on landing / about / contact pages -#}
+<nav class="navbar navbar-expand-lg ims-navbar sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('index') }}">
+      <i class="bi bi-mortarboard-fill fs-4"></i> InternshipMS
+    </a>
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#publicNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="publicNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('contact') }}">Contact</a></li>
+        <li class="nav-item ms-lg-2">
+          <a class="btn btn-outline-light btn-sm px-3" href="{{ url_for('login') }}">Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-light btn-sm px-3 fw-semibold" href="{{ url_for('student_register') }}">Sign Up</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
